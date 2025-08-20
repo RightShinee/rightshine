@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Right Shine — Cleaning Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <style>html{scroll-behavior:smooth}</style>
+</head>
+<body class="bg-gradient-to-b from-slate-50 to-white text-slate-800">
+  <div id="root"></div>
+  <script>
+    const LOGO_URL = "./logo-right-shine.png"; // substitua pelo seu logo oficial
+    const PHONE = "+1 (510) 730-4888";
+    const MAIL = "albertoeisenn@outlook.com";
+    const WHATSAPP = "https://wa.me/15107304888?text=Hi%20Right%20Shine!%20I%27d%20like%20a%20cleaning%20quote.";
+
+    const t = {
+      en: {
+        nav: { services: "Services", about: "About", reviews: "Reviews", quote: "Get a Quote" },
+        hero_badges: ["Licensed & Insured","Eco‑friendly","100% Satisfaction"],
+        hero_title: "Professional Home Cleaning in Greater Seattle",
+        hero_desc: "We take care of your home with quality, responsibility, and dedication. Our priority is to deliver clean and organized spaces while respecting your health, well‑being, and complete satisfaction.",
+        ctas: { quote: "Get a Free Quote", email: "Email Us", whatsapp: "WhatsApp", book: "Book Now" },
+        tagline: "We speak Portuguese 🇧🇷 • Hablamos Español 🇪🇸",
+        services_title: "Our Services",
+        services_sub: "Quality cleaning tailored to your needs.",
+        services: [
+          { title: "Standard Cleaning", desc: "Recurring maintenance for a consistently fresh home." },
+          { title: "Deep Cleaning", desc: "Top‑to‑bottom detail for kitchens, bathrooms and high‑touch areas." },
+          { title: "Move In/Out", desc: "Make transitions easy with a thorough reset clean." },
+          { title: "Airbnb / Turnover", desc: "Fast, reliable, guest‑ready results every time." },
+          { title: "Post‑Construction", desc: "Remove dust safely with HEPA and eco‑safe products." },
+          { title: "Office Cleaning", desc: "Healthy workspaces that boost focus and morale." },
+        ],
+        promise_title: "Our Promise",
+        promise_bullets: [
+          "Eco‑friendly products safe for families and pets",
+          "Trained, background‑checked professionals",
+          "100% Satisfaction Guarantee — we make it right",
+          "Transparent pricing and easy scheduling",
+        ],
+        areas_title: "Service Areas",
+        areas_list: "Bothell • Seattle • Bellevue • Kirkland • Lynnwood • Redmond",
+        reviews_title: "Client Reviews",
+        quote_title: "Get Your Free Quote",
+        quote_sub: "Tell us about your home and schedule. We'll reply quickly.",
+        quote_meta: [
+          "Typical response time: under 1 hour during business hours",
+          "Hours: Mon–Sat, 8:00am – 6:00pm",
+          "Prefer WhatsApp? Message us at the button below",
+        ],
+        form: { name:"Name", email:"Email", phone:"Phone", address:"Address / City", service:"Service", bedrooms:"Bedrooms", bathrooms:"Bathrooms", date:"Preferred Date", notes:"Notes", submit:"Request Quote" },
+        gallery_title: "Before & After",
+        gallery_sub: "Real transformations from recent projects.",
+        faq_title: "FAQ",
+        faq: [
+          { q:"Do you bring supplies and equipment?", a:"Yes. We bring all eco‑friendly products, HEPA vacuum, and microfiber cloths. If you prefer, we can use your products upon request." },
+          { q:"How does the satisfaction guarantee work?", a:"If something was missed, contact us within 24 hours and we will return to fix it at no extra cost." },
+          { q:"Are pets okay during cleaning?", a:"Absolutely. We are pet‑friendly and use non‑toxic products. If your pet is anxious, we can coordinate room‑by‑room." },
+          { q:"Do you offer recurring discounts?", a:"Yes. Weekly, bi‑weekly and monthly plans have discounted rates after the first deep clean." },
+        ],
+        footer_tag: "Quality • Health • Well‑being — Your home, our care.",
+        hours: { title:"Hours", monsat:"Mon–Sat: 8:00am – 6:00pm", sun:"Sun: Closed" },
+        contact: { title:"Contact" },
+        gallery_labels: { before:"Before", after:"After" },
+      },
+      pt: {
+        nav: { services: "Serviços", about: "Sobre", reviews: "Avaliações", quote: "Orçamento" },
+        hero_badges: ["Licenciada & Segurada","Ecológico","Satisfação 100%"],
+        hero_title: "Limpeza residencial profissional na Grande Seattle",
+        hero_desc: "Cuidamos da sua casa com qualidade, responsabilidade e dedicação. Priorizamos ambientes limpos e organizados, respeitando sua saúde, bem‑estar e total satisfação.",
+        ctas: { quote: "Pedir Orçamento", email: "Enviar E‑mail", whatsapp: "WhatsApp", book:"Agendar" },
+        tagline: "Falamos Português 🇧🇷 • Hablamos Español 🇪🇸",
+        services_title: "Nossos Serviços",
+        services_sub: "Limpeza de qualidade sob medida para você.",
+        services: [
+          { title: "Limpeza Padrão", desc: "Manutenção recorrente para manter a casa sempre fresca." },
+          { title: "Limpeza Pesada", desc: "Detalhamento completo de cozinha, banheiros e áreas de alto toque." },
+          { title: "Mudança (Entrada/Saída)", desc: "Transições fáceis com limpeza completa de redefinição." },
+          { title: "Airbnb / Temporada", desc: "Resultados rápidos, confiáveis e prontos para hóspedes." },
+          { title: "Pós‑Obra", desc: "Remoção segura de pó com HEPA e produtos eco." },
+          { title: "Escritórios", desc: "Ambientes saudáveis que aumentam o foco e o ânimo." },
+        ],
+        promise_title: "Nosso Compromisso",
+        promise_bullets: [
+          "Produtos ecológicos seguros para famílias e pets",
+          "Profissionais treinados e verificados",
+          "Garantia de Satisfação 100% — resolvemos o que faltar",
+          "Preço transparente e agendamento fácil",
+        ],
+        areas_title: "Áreas Atendidas",
+        areas_list: "Bothell • Seattle • Bellevue • Kirkland • Lynnwood • Redmond",
+        reviews_title: "Avaliações de Clientes",
+        quote_title: "Peça Seu Orçamento",
+        quote_sub: "Conte sobre sua casa e agenda. Responderemos rapidamente.",
+        quote_meta: [
+          "Tempo médio de resposta: até 1h em horário comercial",
+          "Horário: Seg–Sáb, 8:00 – 18:00",
+          "Prefere WhatsApp? Clique no botão abaixo",
+        ],
+        form: { name:"Nome", email:"E‑mail", phone:"Telefone", address:"Endereço / Cidade", service:"Serviço", bedrooms:"Quartos", bathrooms:"Banheiros", date:"Data Preferida", notes:"Observações", submit:"Solicitar Orçamento" },
+        gallery_title: "Antes & Depois",
+        gallery_sub: "Transformações reais de projetos recentes.",
+        faq_title: "Perguntas Frequentes",
+        faq: [
+          { q:"Vocês levam materiais e equipamentos?", a:"Sim. Levamos produtos ecológicos, aspirador HEPA e panos de microfibra. Se preferir, usamos seus produtos." },
+          { q:"Como funciona a garantia de satisfação?", a:"Se algo ficar pendente, avise em até 24h e retornaremos para corrigir sem custo." },
+          { q:"Pets podem ficar em casa na limpeza?", a:"Claro! Somos pet‑friendly e usamos produtos não tóxicos. Se seu pet é ansioso, combinamos por cômodo." },
+          { q:"Há desconto para limpezas recorrentes?", a:"Sim. Planos semanal, quinzenal e mensal têm desconto após a primeira limpeza pesada." },
+        ],
+        footer_tag: "Qualidade • Saúde • Bem‑estar — Sua casa, nosso cuidado.",
+        hours: { title:"Horário", monsat:"Seg–Sáb: 8:00 – 18:00", sun:"Dom: Fechado" },
+        contact: { title:"Contato" },
+        gallery_labels: { before:"Antes", after:"Depois" },
+      }
+    };
+
+    // Simple React-free rendering using template literals for broader compatibility in static hosts
+    let lang = "en";
+    function setLang(l){ lang = l; render(); }
+    function scrollToId(id){ const el=document.getElementById(id); if(el){ el.scrollIntoView({behavior:"smooth", block:"start"});} }
+
+    function render(){
+      const text = t[lang];
+      document.getElementById('root').innerHTML = `
+        <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-slate-100">
+          <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <img src="${LOGO_URL}" alt="Right Shine logo" class="h-10 w-auto rounded-md"/>
+            </div>
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+              <button onclick="scrollToId('services')" class="hover:text-sky-700">${text.nav.services}</button>
+              <button onclick="scrollToId('about')" class="hover:text-sky-700">${text.nav.about}</button>
+              <button onclick="scrollToId('reviews')" class="hover:text-sky-700">${text.nav.reviews}</button>
+              <button onclick="scrollToId('quote')" class="hover:text-sky-700">${text.nav.quote}</button>
+            </nav>
+            <div class="flex items-center gap-3">
+              <select onchange="setLang(this.value)" class="rounded-xl border border-slate-200 text-sm px-2 py-1 bg-white">
+                <option value="en" ${lang==='en'?'selected':''}>EN</option>
+                <option value="pt" ${lang==='pt'?'selected':''}>PT</option>
+              </select>
+              <a href="tel:+15107304888" class="hidden sm:flex items-center text-sm font-medium text-slate-700 hover:text-sky-700">+1 (510) 730-4888</a>
+              <a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center rounded-2xl px-4 py-2 text-sm font-semibold bg-green-600 text-white shadow-sm hover:bg-green-700">WhatsApp</a>
+              <button onclick="scrollToId('quote')" class="inline-flex items-center rounded-2xl px-4 py-2 text-sm font-semibold bg-sky-600 text-white shadow-sm hover:bg-sky-700">${text.ctas.book}</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="relative overflow-hidden">
+          <div class="absolute inset-0 -z-10 opacity-30" style="background-image:radial-gradient(circle at 20% 10%,#bae6fd,transparent 35%),radial-gradient(circle at 80% 0%,#c7d2fe,transparent 35%),radial-gradient(circle at 50% 100%,#fecaca,transparent 35%)"></div>
+          <div class="max-w-6xl mx-auto px-4 py-16 sm:py-24 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/70 px-3 py-1 text-xs text-sky-700 font-medium shadow-sm mb-4">
+                <span>${text.hero_badges[0]}</span><span class="mx-1">•</span><span>${text.hero_badges[1]}</span><span class="mx-1">•</span><span>${text.hero_badges[2]}</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-slate-900">${text.hero_title}</h1>
+              <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-prose">${text.hero_desc}</p>
+              <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <button onclick="scrollToId('quote')" class="rounded-2xl px-5 py-3 bg-sky-600 text-white font-semibold shadow hover:bg-sky-700">${text.ctas.quote}</button>
+                <a href="mailto:${MAIL}?subject=Quote%20Request%20-%20Right%20Shine" class="rounded-2xl px-5 py-3 bg-white border border-slate-200 text-slate-700 font-semibold shadow hover:bg-slate-50">${text.ctas.email}</a>
+                <a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer" class="rounded-2xl px-5 py-3 bg-green-600 text-white font-semibold shadow hover:bg-green-700">${text.ctas.whatsapp}</a>
+              </div>
+              <p class="mt-3 text-sm text-slate-500">${text.tagline}</p>
+            </div>
+            <div class="relative">
+              <div class="aspect-[4/3] rounded-3xl bg-white shadow-xl ring-1 ring-slate-100 overflow-hidden">
+                <img src="./assets/after1.svg" alt="Sparkling clean living room" class="h-full w-full object-cover"/>
+              </div>
+              <div class="absolute -bottom-6 -left-6 bg-white shadow-lg ring-1 ring-slate-200 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700">
+                ⭐ 4.9/5
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" class="max-w-6xl mx-auto px-4 py-16">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">${text.services_title}</h2>
+          <p class="mt-2 text-slate-600">${text.services_sub}</p>
+          <div class="mt-8 grid md:grid-cols-3 gap-6">
+            ${text.services.map(s=>`
+              <div class="rounded-2xl p-6 bg-white shadow-sm ring-1 ring-slate-100 hover:shadow-md transition">
+                <h3 class="font-semibold text-slate-900">${s.title}</h3>
+                <p class="mt-2 text-sm text-slate-600">${s.desc}</p>
+              </div>`).join('')}
+          </div>
+        </section>
+
+        <section id="gallery" class="bg-slate-50 border-y border-slate-100">
+          <div class="max-w-6xl mx-auto px-4 py-16">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">${text.gallery_title}</h2>
+            <p class="mt-2 text-slate-600">${text.gallery_sub}</p>
+            <div class="mt-8 grid md:grid-cols-2 gap-6">
+              ${[1,2,3,4].map(i=>`
+                <div class="bg-white rounded-2xl p-4 ring-1 ring-slate-100 shadow-sm">
+                  <div class="grid grid-cols-2 gap-3">
+                    <figure class="relative aspect-[4/3] overflow-hidden rounded-xl">
+                      <img src="./assets/before${i}.svg" alt="before ${i}" class="h-full w-full object-cover"/>
+                      <figcaption class="absolute bottom-2 left-2 text-xs font-semibold bg-slate-900/70 text-white px-2 py-1 rounded">${text.gallery_labels.before}</figcaption>
+                    </figure>
+                    <figure class="relative aspect-[4/3] overflow-hidden rounded-xl">
+                      <img src="./assets/after${i}.svg" alt="after ${i}" class="h-full w-full object-cover"/>
+                      <figcaption class="absolute bottom-2 left-2 text-xs font-semibold bg-slate-900/70 text-white px-2 py-1 rounded">${text.gallery_labels.after}</figcaption>
+                    </figure>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="bg-sky-50/60 border-b border-slate-100">
+          <div class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">${text.promise_title}</h2>
+              <ul class="mt-4 space-y-3 text-slate-700">
+                ${text.promise_bullets.map(b=>`<li>• ${b}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+              <h3 class="font-semibold text-slate-900">${text.areas_title}</h3>
+              <p class="mt-2 text-sm text-slate-600">${text.areas_list}</p>
+              <div class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+                <div class="rounded-xl p-4 bg-slate-50 ring-1 ring-slate-100">Licensed & Insured</div>
+                <div class="rounded-xl p-4 bg-slate-50 ring-1 ring-slate-100">HEPA Vacuuming</div>
+                <div class="rounded-xl p-4 bg-slate-50 ring-1 ring-slate-100">Non‑toxic Products</div>
+                <div class="rounded-xl p-4 bg-slate-50 ring-1 ring-slate-100">Pet Friendly</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reviews" class="max-w-6xl mx-auto px-4 py-16">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">${text.reviews_title}</h2>
+          <div class="mt-6 grid md:grid-cols-3 gap-6">
+            ${[{name:"Corrie",text:"They did an amazing deep clean. My home smells fresh and looks brand new!"},
+               {name:"Michael",text:"Reliable, detail‑oriented, and very professional. Highly recommend."},
+               {name:"Emilia",text:"Eco products and pet‑safe methods were a big plus for us."}].map(r=>`
+              <figure class="bg-white rounded-2xl p-6 ring-1 ring-slate-100 shadow-sm">
+                <p class="text-slate-700 text-sm">“${r.text}”</p>
+                <figcaption class="mt-3 text-sm font-semibold text-slate-900">— ${r.name}</figcaption>
+              </figure>`).join('')}
+          </div>
+        </section>
+
+        <section id="faq" class="bg-slate-50 border-y border-slate-100">
+          <div class="max-w-6xl mx-auto px-4 py-16">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">${text.faq_title}</h2>
+            <div class="mt-6 grid md:grid-cols-2 gap-4">
+              ${text.faq.map(item=>`
+                <details class="bg-white rounded-2xl p-4 ring-1 ring-slate-100 shadow-sm">
+                  <summary class="cursor-pointer select-none font-semibold text-slate-900">${item.q}</summary>
+                  <p class="mt-2 text-sm text-slate-600">${item.a}</p>
+                </details>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="quote" class="bg-slate-50 border-b border-slate-100">
+          <div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">${text.quote_title}</h2>
+              <p class="mt-2 text-slate-600">${text.quote_sub}</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                ${text.quote_meta.map(m=>`<li>• ${m}</li>`).join('')}
+              </ul>
+            </div>
+            <form onsubmit="event.preventDefault(); const fd=new FormData(this); const subject=encodeURIComponent('Quote Request - Right Shine'); const body=encodeURIComponent('${"${"}text.form.name${"}"}: '+fd.get('name')+'\n'+'${"${"}text.form.email${"}"}: '+fd.get('email')+'\n'+'${"${"}text.form.phone${"}"}: '+fd.get('phone')+'\n'+'${"${"}text.form.address${"}"}: '+fd.get('address')+'\n'+'${"${"}text.form.service${"}"}: '+fd.get('service')+'\n'+'${"${"}text.form.bedrooms${"}"}: '+fd.get('beds')+'\n'+'${"${"}text.form.bathrooms${"}"}: '+fd.get('baths')+'\n'+'${"${"}text.form.date${"}"}: '+fd.get('date')+'\n'+'${"${"}text.form.notes${"}"}: '+fd.get('notes')); window.location.href='mailto:${MAIL}?subject='+subject+'&body='+body;"
+                  class="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-slate-100">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div><label class="text-sm font-medium text-slate-700">${"${"}text.form.name${"}"}</label><input required name="name" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none"/></div>
+                <div><label class="text-sm font-medium text-slate-700">${"${"}text.form.email${"}"}</label><input required type="email" name="email" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none"/></div>
+                <div><label class="text-sm font-medium text-slate-700">${"${"}text.form.phone${"}"}</label><input required name="phone" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none"/></div>
+                <div><label class="text-sm font-medium text-slate-700">${"${"}text.form.address${"}"}</label><input name="address" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none"/></div>
+                <div><label class="text-sm font-medium text-slate-700">${"${"}text.form.service${"}"}</label><select name="service" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-sky-400 focus:outline-none">${"${"}text.services.map(s=>`<option>${"${"}s.title${"}"}</option>`).join('')${"}"}</select></div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div><label class="text-sm font-medium text-slate-700">${"${"}text.form.bedrooms${"}"}</label><input name="beds" type="number" min="0" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none"/></div>
+                  <div><label class="text-sm font-medium text-slate-700">${"${"}text.form.bathrooms${"}"}</label><input name="baths" type="number" min="0" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none"/></div>
+                </div>
+                <div><label class="text-sm font-medium text-slate-700">${"${"}text.form.date${"}"}</label><input name="date" type="date" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none"/></div>
+                <div class="sm:col-span-2"><label class="text-sm font-medium text-slate-700">${"${"}text.form.notes${"}"}</label><textarea name="notes" rows="4" placeholder="Tell us about size, pets, preferences… / Conte sobre tamanho, pets, preferências…" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-400 focus:outline-none"></textarea></div>
+              </div>
+              <div class="mt-5 flex items-center justify-between gap-3">
+                <button type="submit" class="rounded-2xl px-5 py-3 bg-sky-600 text-white font-semibold shadow hover:bg-sky-700">${"${"}text.form.submit${"}"}</button>
+                <a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer" class="rounded-2xl px-5 py-3 bg-green-600 text-white font-semibold shadow hover:bg-green-700">WhatsApp</a>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <footer class="border-t border-slate-100">
+          <div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-3 gap-8">
+            <div>
+              <img src="${LOGO_URL}" alt="Right Shine logo" class="h-10 w-auto"/>
+              <p class="mt-3 text-sm text-slate-600 max-w-xs">${text.footer_tag}</p>
+            </div>
+            <div class="text-sm">
+              <h4 class="font-semibold text-slate-900">${t[lang].contact.title}</h4>
+              <ul class="mt-2 space-y-1 text-slate-700">
+                <li><a class="hover:text-sky-700" href="tel:+15107304888">+1 (510) 730-4888</a></li>
+                <li><a class="hover:text-sky-700" href="mailto:${MAIL}">${MAIL}</a></li>
+                <li>Bothell, WA</li>
+              </ul>
+            </div>
+            <div class="text-sm">
+              <h4 class="font-semibold text-slate-900">${t[lang].hours.title}</h4>
+              <ul class="mt-2 space-y-1 text-slate-700">
+                <li>${t[lang].hours.monsat}</li>
+                <li>${t[lang].hours.sun}</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-4 pb-8 text-center text-xs text-slate-500">© ${new Date().getFullYear()} Right Shine. All rights reserved.</div>
+        </footer>
+
+        <a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 rounded-full p-3 bg-green-600 text-white shadow-lg hover:bg-green-700">
+          <!-- WhatsApp icon (inline SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+            <path d="M20.52 3.48A11.94 11.94 0 0012.04 0C5.44 0 .08 5.36.08 11.96c0 2.11.56 4.18 1.63 6.01L0 24l6.2-1.64a11.95 11.95 0 005.84 1.55h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.22-3.49-8.47zM12.05 22.1h-.01a10.1 10.1 0 01-5.16-1.43l-.37-.22-3.68.98.99-3.58-.24-.37a10.08 10.08 0 01-1.54-5.31c0-5.57 4.54-10.1 10.12-10.1 2.7 0 5.25 1.05 7.17 2.97a10.03 10.03 0 012.96 7.18c0 5.58-4.54 10.1-10.14 10.1zm5.74-7.55c-.31-.16-1.84-.9-2.12-1.01-.28-.11-.49-.16-.7.16-.2.31-.81 1.01-.99 1.22-.18.2-.37.23-.68.08-.31-.16-1.31-.48-2.5-1.53-.92-.82-1.54-1.83-1.72-2.13-.18-.31-.02-.48.14-.63.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.2.05-.39-.03-.55-.08-.16-.7-1.68-.96-2.3-.25-.6-.5-.52-.7-.53l-.6-.01c-.2 0-.52.07-.79.39-.27.31-1.04 1.01-1.04 2.47 0 1.46 1.07 2.87 1.22 3.07.16.2 2.09 3.19 5.07 4.47.71.31 1.27.5 1.71.64.72.23 1.37.2 1.89.12.58-.09 1.84-.75 2.1-1.47.26-.72.26-1.34.18-1.47-.08-.14-.28-.21-.59-.37z"/>
+          </svg>
+        </a>
+      `;
+    }
+    render();
+  </script>
+</body>
+</html>
